@@ -2,11 +2,14 @@
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
+//import com.azul.crs.client.Result;
 
 import util.ConnectionUtil;
 
@@ -36,15 +39,44 @@ import util.ConnectionUtil;
  */
 public class Lab {
 
-    public void createSong(Song song)  {
+    public void createSong(Song song)
+    {
         //write jdbc code here
+        try
+        {
+            Connection connection = ConnectionUtil.getConnection();
+            String sql = "insert into songs(id, title, artist) values (" + song.getId() + ", '" + song.gettitle() + "', '" + song.getArtist() + "')";
+            
+            Statement statement = connection.createStatement();
+            statement.executeUpdate(sql);
+        }
+        catch (Exception e)
+        {   
+            e.printStackTrace();
+        }
     }
 
     public List<Song> getAllSongs(){
         List<Song> songs = new ArrayList<>();
 
         //write jdbc code here
+        try
+        {
+            Connection connection = ConnectionUtil.getConnection();
+            String sql = "select * from songs;";
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(sql);
 
+            while(rs.next())
+            {
+                songs.add(new Song(rs.getInt(1), rs.getString(2), rs.getString(3)));
+            }
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+        
         return songs;
     }
 }
